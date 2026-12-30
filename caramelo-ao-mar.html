@@ -67,40 +67,49 @@ h1{text-wrap:balance}
 @media(max-width:520px){#card.over{padding-top:152px}#gravura{height:clamp(104px,16.500vh,180px)}h1{font-size:min(31px,8vw);margin:10px 0 6px}#txt{margin-bottom:10px;line-height:1.3}#acts{gap:10px}#acts button{padding:0 18px;min-height:52px}#go{font-size:19px;flex:1}#store{font-size:17px}#keys h2{font-size:19px}#mus,#dl{padding:0 9px;font-size:14px}#kh{padding-bottom:5px;border-width:3px}#keys li{padding:1px 0}#keys b{font-size:15px}#miolo{gap:10px;padding:8px 6px 4px}}
 @media(min-width:761px) and (max-height:520px){#gravura{height:96px;object-fit:cover;object-position:0 62%}h1{font-size:30px;margin:8px 0 6px}#txt{margin-bottom:10px;font-size:15px;line-height:1.25}#acts button{min-height:46px}#miolo{padding:6px 12px;align-items:start}#keys li{padding:2px 0}#keys svg{width:30px;height:30px}#card.menu{padding-top:8px}}
 #hud{text-shadow:0 0 3px #0b3147,0 0 3px #0b3147,0 2px 2px #0b3147}
-#cams{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:left}#cams legend{padding:0;margin-bottom:5px;font:400 19px/1.1 Chango,sans-serif}#cams small{grid-column:1/-1;font-size:14px;line-height:1.2}
-#cams button{min-height:44px;padding:0 4px;font-size:15px;border:3px solid #0b3147;border-radius:9px;box-shadow:none;background:var(--wood),#fff6e3}#dist{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:6px;align-items:center;text-align:center}#quanto{font-weight:900;font-size:15px;line-height:1.1}#cams button:disabled{opacity:.45}#cams [aria-pressed=true]{background:var(--wood),#147a73;color:#fff}.over #cams{display:none}
-#gravura{aspect-ratio:960/430}@media(max-width:520px){#card.menu #gravura{height:clamp(92px,13vh,150px)}#cams{margin-bottom:8px}#kh{flex-wrap:wrap}#kh>div{order:-1;flex:1 0 100%}#kh button{flex:1 1 auto;padding:0 4px;white-space:nowrap;font-size:15px}}
-@media(min-width:521px) and (max-width:760px){.menu #gravura{aspect-ratio:auto}}
-@media(min-width:521px) and (max-width:760px){#cams{grid-template-columns:repeat(2,minmax(0,1fr))}.menu #capa #gravura{grid-row:1/5}#dist{grid-template-columns:repeat(2,minmax(0,1fr))}#quanto{grid-column:1/-1;order:-1}}
-#ver{display:none}#cheia{min-height:44px;font-size:15px;padding:0 10px;border:3px solid #0b3147;border-radius:9px;box-shadow:none;background:var(--wood),#fff6e3}#cheia[hidden]{display:none}
+/* menu: figura, título e poucos botões */
+#card #miolo{grid-template-columns:minmax(0,1fr)}#card #gravura{aspect-ratio:960/430}
+#card #acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:auto}#acts button{white-space:nowrap}#card #acts button{padding:0 6px}#acts #go,#acts #upd,#acts #dl{grid-column:1/-1}#acts #go{min-height:60px;font-size:23px}#acts #store,#acts #opc{min-height:52px;font-size:17px}#opc{background:var(--wood),#fff6e3}#acts #dl{min-height:46px;font-size:16px;background:var(--wood),#147a73;color:#fff}#acts [hidden]{display:none}
+@media(min-width:521px){#card section{width:min(100%,820px);max-width:none}#card.menu #capa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:26px;align-items:center}.menu #capa #gravura{grid-row:1/4;height:100%;min-height:300px;aspect-ratio:auto;object-fit:cover;object-position:28%}.menu h1{font-size:clamp(28px,5.200vw,44px)}#card.over section{max-width:480px}#card.pause section{max-width:480px}}
+/* configurações */
+#conf{position:fixed;inset:0;overflow:auto;background:var(--wood),#0b4a60;color:#fff6dc;padding:16px max(16px,calc(50vw - 480px)) 24px;font-weight:700}#conf[hidden]{display:none}
+#conf header{display:flex;align-items:center;gap:14px;margin-bottom:16px}#conf h2{font-size:clamp(22px,6.500vw,36px)}#conf button:focus-visible{outline-color:#ffd84d}#cback{background:var(--wood),#fff6dc}
+#paineis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;grid-template-rows:auto 1fr}#paineis>*{background:var(--paper),#fbeccb;color:#0b3147;border-radius:16px;padding:14px;margin:0;border:0;min-width:0}#paineis h3{font-size:20px;margin:0 0 10px}#keys{grid-column:1/-1}
+#cams{grid-row:span 2}.quatro,.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cams h3+div+h3{margin-top:16px}
+#paineis button{min-height:48px;padding:0 6px;font-size:16px;border:3px solid #0b3147;border-radius:9px;box-shadow:none;background:var(--wood),#fff6e3}#paineis [aria-pressed=true]{background:var(--wood),#147a73;color:#fff}#paineis button:disabled{opacity:.45}#paineis p{margin:10px 0 0;font-size:14px;line-height:1.3}
+#dist{display:grid;grid-template-columns:minmax(0,1fr) 86px minmax(0,1fr);gap:6px;align-items:center;text-align:center}#quanto{font-weight:900;font-size:16px;line-height:1.1}#cheia{width:100%}#tela:has([hidden]){display:none}
+#conf #keys ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:24px}#keys li:last-child{border-bottom:0}
+@media(max-width:620px){#paineis{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#cams{grid-row:auto}}
 /* celular deitado: pouca altura, então tudo em duas colunas e sem a gravura (o mar em 3D já é a imagem) */
 @media(max-height:480px) and (orientation:landscape){
-#card.menu,#card.pause,#card.over{padding:8px 12px;place-items:center}#card section,.over section{width:min(100%,720px);max-width:none}#folha{padding:8px}.dentes{height:9px;background-size:12px 9px;background-image:conic-gradient(from 135deg at 50% 0,#0b3147 90deg,#0000 0)}
-#card #miolo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 20px;padding:8px 6px;align-items:center}#card #gravura{display:none}
-#card #capa{display:contents}#card h1{font-size:clamp(22px,4.600vw,34px);margin:0;grid-column:1;grid-row:1}#card #txt{margin:0;font-size:15px;line-height:1.25;grid-column:1;grid-row:2}.menu #txt{display:none}
-#card #acts{grid-column:1;grid-row:3;padding:0 0 5px;gap:8px;flex-wrap:nowrap}#acts #go,#acts #store{min-height:50px;padding:0 12px;font-size:18px;white-space:nowrap}#go{flex:1}
-#card #cams{grid-column:2;grid-row:1/3;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}#cams legend{font-size:17px}#cams small{display:none}#dist{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#quanto{grid-column:auto;order:0}#card #acts:has(#upd:not([hidden])){flex-wrap:wrap}#acts #upd{min-height:44px;font-size:15px}#card #kh button{flex:1 1 auto;font-size:13.5px;padding:0 3px}#card #kh>div{gap:6px}#cams button{font-size:14px}
-#card #keys{grid-column:2;grid-row:3}#kh{border:0;padding:0}#kh h2{display:none}#kh>div{flex:1}#mus,#ver,#cheia{flex:1;white-space:nowrap;min-height:44px;font-size:14px;padding:0 6px;border:3px solid #0b3147;border-radius:9px;box-shadow:none}#ver{display:block;background:var(--wood),#fff6e3}
-#keys ul{display:none}#card.ajuda #cams,#card.ajuda h1,#card.ajuda #txt,#card.ajuda #acts,#card.ajuda #mus,#card.ajuda #cheia,#card.ajuda #dl{display:none}#card.ajuda #keys{grid-column:1/-1;grid-row:1}#card.ajuda #keys ul{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-bottom:6px}#card.ajuda #keys{position:relative}#card.ajuda #kh{position:absolute;right:0;bottom:4px;width:calc(50% - 9px)}#card.ajuda #keys ul{margin:0}#card.ajuda #keys li:last-child{min-height:52px}#keys li{padding:1px 0;grid-template-columns:28px minmax(0,1fr) auto}#keys svg{width:28px;height:28px}#keys b{font-size:14px}#keys small,#keys li span{font-size:13px}
-#card.over #txt{grid-column:2;grid-row:1/4}#card.over #miolo{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.over #txt::first-line{font-size:17px}#card.over #acts #go{font-size:15px;padding:0 6px}#card.over #acts #store{font-size:15px;padding:0 8px}body:has(#card:not([hidden])) #hud{opacity:0}
-@media(max-height:290px){#cams legend{position:absolute;opacity:0}}#hud{padding:8px 12px}#score{font-size:25px}#info,#cash,#light{font-size:13px}#info,#cash{margin-top:1px;line-height:1.25}#hud button{min-height:44px;font-size:13px}#msg{inset:26% 0 auto;font-size:25px}
+#card.menu,#card.pause,#card.over{padding:8px 12px;place-items:center}#card.menu section{width:min(100%,700px)}#folha{padding:8px}.dentes{height:9px;background-size:12px 9px;background-image:conic-gradient(from 135deg at 50% 0,#0b3147 90deg,#0000 0)}
+#card #miolo{gap:0;padding:8px 6px}#card h1{font-size:clamp(18px,3.500vw,24px);margin:0 0 8px;text-wrap:nowrap}.menu #txt{display:none}.menu #capa #gravura{min-height:0;height:0;min-block-size:100%}#card #txt{margin:0 0 8px;font-size:15px;line-height:1.25}
+#card #acts{gap:8px;padding-bottom:5px;width:100%}#acts #go{min-height:50px;font-size:20px}#acts #store,#acts #opc{min-height:46px;font-size:15px}#acts #upd,#acts #dl{min-height:44px;font-size:15px}#acts:has(#upd:not([hidden])) #dl{display:none}
+#card.over section{max-width:640px}#card.over #capa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:16px;align-items:center}#card.over #txt{grid-column:2;grid-row:1/3;margin:0}.over #txt::first-line{font-size:17px}#card.over #acts #go{font-size:17px}#card.over #acts #opc,#card.over #acts #store{font-size:13.5px;padding:0 2px}
+body:has(#card:not([hidden])) #hud{opacity:0}
+#conf{padding:8px 14px 14px}#conf header{margin-bottom:8px}#conf h2{font-size:22px}#paineis{gap:10px}#paineis>*{padding:10px 12px}#paineis h3{font-size:17px;margin-bottom:6px}#paineis button{min-height:44px;font-size:15px}
+#hud{padding:8px 12px}#score{font-size:25px}#info,#cash,#light{font-size:13px}#info,#cash{margin-top:1px;line-height:1.25}#hud button{min-height:44px;font-size:13px}#msg{inset:26% 0 auto;font-size:25px}
 #shop{padding:8px 14px 14px}#shop h2{visibility:hidden}#shop header{height:46px}.purse{font-size:20px}#tabs{margin:-46px 0 10px 96px;max-width:calc(100% - 200px);flex-wrap:nowrap;gap:6px}#tabs button{padding:0 11px;font-size:15px}#note{font-size:13px;line-height:1.15;margin-left:4px}#shelf{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}#shelf li{padding:0 8px 8px;border-radius:13px}#shelf canvas{width:calc(100% + 16px);margin:0 -8px 6px;height:76px;object-fit:contain}#shelf h3{font-size:15px;margin:0 0 2px}#shelf p{font-size:13px;line-height:1.2;margin:0 0 6px}#shelf button{font-size:14px;min-height:44px}}
 /* recorte da câmera e cantos: o mar vai até a borda, os botões ficam na parte segura */
 :root{--ct:env(safe-area-inset-top,0px);--cr:env(safe-area-inset-right,0px);--cb:env(safe-area-inset-bottom,0px);--cl:env(safe-area-inset-left,0px)}
-#hud,#card,#shop{border:0 solid transparent;border-width:var(--ct) var(--cr) var(--cb) var(--cl)}
+#hud,#card,#shop,#conf{border:0 solid transparent;border-width:var(--ct) var(--cr) var(--cb) var(--cl)}
 #erro{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:19px}
 </style></head><body><div id="erro">Carregando o mar em 3D…</div><canvas id="gl"></canvas>
 <canvas id="c" tabindex="-1" aria-label="Jogo: jangada nas ondas. Segure espaço para mergulhar, toque rápido para pular. No ar, setas esquerda, direita e cima fazem manobras."></canvas><div id="grain"></div>
 <div id="hud"><div><div id="score">0</div><div id="info"></div><div id="cash"><span class="coin"></span><b id="coins">0</b></div></div>
 <div id="light"><div><i id="bar"></i></div><span id="far"></span></div>
-<div id="btns"><button id="snd" aria-pressed="true">Som: sim</button><button id="pau">Pausa</button></div></div>
+<div id="btns"><button id="pau">Pausa</button></div></div>
 <div id="msg" role="status"></div>
 <div id="card" class="menu"><section><div id="folha"><div class="dentes"></div><div id="miolo">
 <div id="capa"><canvas id="gravura" width="960" height="430" role="img" aria-label="Gravura do seu cachorro no barco escolhido, com o sol se pondo"></canvas>
 <h1 id="ttl">Caramelo ao mar</h1><p id="txt"></p>
-<fieldset id="cams"><legend>Câmera</legend><button data-v="livre">Livre</button><button data-v="lado">Lado</button><button data-v="atras">Atrás</button><button data-v="frente">Frente</button><div id="dist"><button id="perto">Aproximar</button><output id="quanto">Normal</output><button id="longe">Afastar</button></div><small>No jogo, use dois dedos para aproximar, afastar ou girar a Livre.</small></fieldset>
-<div id="acts"><button id="upd" hidden>Atualizar o jogo</button><button id="go">Zarpar</button><button id="store">Loja <span class="coin"></span><b class="bal">0</b></button></div></div>
-<div id="keys"><div id="kh"><h2>Controles</h2><div><button id="mus" aria-pressed="true">Música: sim</button><button id="dl" hidden>Baixar</button><button id="cheia" hidden>Tela cheia</button><button id="ver" aria-expanded="false">Controles</button></div></div><ul></ul></div></div><div class="dentes"></div></div></section></div>
+<div id="acts"><button id="upd" hidden>Atualizar o jogo</button><button id="go">Zarpar</button><button id="store">Loja <span class="coin"></span><b class="bal">0</b></button><button id="opc">Configurações</button><button id="dl" hidden>Baixar</button></div></div>
+</div><div class="dentes"></div></div></section></div>
+<div id="conf" role="dialog" aria-label="Configurações" hidden><header><button id="cback">Voltar</button><h2>Configurações</h2></header><div id="paineis">
+<section id="cams"><h3>Câmera</h3><div class="quatro"><button data-v="livre">Livre</button><button data-v="lado">Lado</button><button data-v="atras">Atrás</button><button data-v="frente">Frente</button></div><h3>Distância</h3><div id="dist"><button id="perto">Aproximar</button><output id="quanto">Normal</output><button id="longe">Afastar</button></div><p>No jogo, use dois dedos para aproximar, afastar ou girar a câmera Livre.</p></section>
+<section><h3>Som</h3><div class="par"><button id="snd" aria-pressed="true">Som: sim</button><button id="mus" aria-pressed="true">Música: sim</button></div></section>
+<section id="tela"><h3>Tela</h3><button id="cheia" hidden>Tela cheia</button></section>
+<section id="keys"><h3>Controles</h3><ul></ul></section></div></div>
 <div id="shop" role="dialog" aria-label="Loja" hidden><header><button id="back">Voltar</button><h2>Loja</h2><div class="purse"><span class="coin"></span><b class="bal">0</b></div></header>
 <div id="tabs" role="tablist"><button id="t-boat" role="tab" aria-selected="true">Barcos</button><button id="t-skin" role="tab" aria-selected="false">Cachorro</button><span id="note" role="status"></span></div><ul id="shelf"></ul></div>
 <script>var TRES=(()=>{var kr=Object.defineProperty;var Xl=Object.getOwnPropertyDescriptor;var ql=Object.getOwnPropertyNames;var Yl=Object.prototype.hasOwnProperty;var Zl=(i,t)=>{for(var e in t)kr(i,e,{get:t[e],enumerable:!0})},Jl=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of ql(t))!Yl.call(i,s)&&s!==e&&kr(i,s,{get:()=>t[s],enumerable:!(n=Xl(t,s))||n.enumerable});return i};var $l=i=>Jl(kr({},"__esModule",{value:!0}),i);var Tg={};Zl(Tg,{BackSide:()=>Me,BoxGeometry:()=>Bn,BufferAttribute:()=>Se,BufferGeometry:()=>ce,CanvasTexture:()=>dr,CatmullRomCurve3:()=>Zi,Color:()=>Bt,ColorManagement:()=>qt,ConeGeometry:()=>Mr,CylinderGeometry:()=>Ji,DataTexture:()=>or,DirectionalLight:()=>Ir,DodecahedronGeometry:()=>Sr,DoubleSide:()=>ke,ExtrudeGeometry:()=>br,Float32BufferAttribute:()=>Wt,FloatType:()=>Je,Fog:()=>ir,Group:()=>vn,HemisphereLight:()=>Lr,IcosahedronGeometry:()=>Er,InstancedMesh:()=>lr,LatheGeometry:()=>yr,LineBasicMaterial:()=>Xi,LineSegments:()=>hr,LinearSRGBColorSpace:()=>We,Matrix4:()=>Jt,Mesh:()=>Re,MeshBasicMaterial:()=>xi,MeshToonMaterial:()=>Cr,OctahedronGeometry:()=>Ar,PerspectiveCamera:()=>we,PlaneGeometry:()=>Hi,Points:()=>ur,PointsMaterial:()=>qi,Quaternion:()=>$e,RedFormat:()=>xo,RepeatWrapping:()=>Fi,Scene:()=>sr,ShaderMaterial:()=>Xe,Shape:()=>Ki,SphereGeometry:()=>Tr,Sprite:()=>ar,SpriteMaterial:()=>Wi,TorusGeometry:()=>wr,TubeGeometry:()=>Rr,Vector2:()=>it,Vector3:()=>C,Vector4:()=>oe,WebGLRenderer:()=>Gi});/**
@@ -4004,11 +4013,18 @@ function voices(c,out){ // c pode ser o áudio do jogo ou uma gravação de test
 function surf(c,out){const n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<n;i++){v=.97*v+.03*(Math.random()*2-1);d[i]=v*3}for(let i=0;i<4000;i++)d[i]=d[i]*i/4000+d[n-4000+i]*(1-i/4000);
   const s=c.createBufferSource(),q=c.createBiquadFilter(),a=c.createGain(),l=c.createOscillator(),m=c.createGain();s.buffer=b;s.loop=true;s.loopEnd=(n-4000)/c.sampleRate;q.frequency.value=700;a.gain.value=.05;l.frequency.value=.11;m.gain.value=.028;l.connect(m).connect(a.gain);s.connect(q).connect(a).connect(out);s.start();l.start()}
 let music=true,bus,play,bars=0,next=0;try{music=localStorage.getItem('caramelo-musica')!=='0'}catch(e){}
-function wake(){try{ac=ac||new AudioContext();if(ac.state!='running')ac.resume();if(!bus){bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination);play=voices(ac,bus);surf(ac,bus);next=ac.currentTime+.15;setInterval(()=>{if(ac.state!='running'||document.hidden)return;
+// iPhone: sem isto, a chave de silencioso cala o jogo. Nos mais antigos, um áudio mudo em repetição faz o mesmo papel
+let mudo;function sessao(){try{const a=navigator.audioSession;if(a){const t=sound?'playback':'ambient';if(a.type!=t)a.type=t;return}
+  if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))return;
+  if(!mudo){const n=800,v=new DataView(new ArrayBuffer(44+n)),w=(p,t)=>[...t].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+    mudo=new Audio(URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'})));mudo.loop=true;mudo.setAttribute('playsinline','')}
+  if(sound&&!document.hidden){if(mudo.paused)mudo.play().catch(()=>{})}else mudo.pause()}catch(e){}}
+function wake(){sessao();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running'){ac.resume()?.catch?.(()=>{});const z=ac.createBufferSource();z.buffer=ac.createBuffer(1,1,22050);z.connect(ac.destination);z.start()}if(!bus){bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination);play=voices(ac,bus);surf(ac,bus);next=ac.currentTime+.15;setInterval(()=>{if(ac.state!='running'||document.hidden)return;
     if(next<ac.currentTime)next=ac.currentTime+.1;if(!sound||!music)return;while(next<ac.currentTime+1.400){play(bars++,next);next+=BEAT*4}},250)}level()}catch(e){}}
 function level(){if(bus)bus.gain.setTargetAtTime(!sound||!music?0:mode=='play'?1:.75,ac.currentTime,.35)}
-for(const e of['pointerup','keydown'])addEventListener(e,wake,true);
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+// o Safari só libera o som em touchend e click
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,wake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mudo?.pause();if(ac)(document.hidden?ac.suspend():ac.resume())?.catch?.(()=>{})});
 
 // ---------- desenho ----------
 const PAL=[[0,'0b1b38','245a74','14445c','0d3a50','061c2e'],[.3,'8f3f63','ff9d57','a5505a','1d6076','0b3147'],[.65,'f0784f','ffd98a','e08f62','158088','0b4a60'],[.8,'a5d3cb','ffe6a6','a9b48c','118a90','096378'],[1,'2c9fc0','ffe9b0','4fb3b4','0d959b','075c70']]
@@ -4303,7 +4319,7 @@ const draw=CENA.draw;
 
 // ---------- interface ----------
 function say(s,d=1.3){$('msg').textContent=s;$('msg').style.opacity=1;msgT=d}
-function card(t,x,b){$('ttl').textContent=t;$('txt').textContent=x;$('go').textContent=b;$('keys').hidden=mode=='over';$('card').className=mode;$('ver').textContent='Controles';$('ver').setAttribute('aria-expanded',false);$('card').hidden=false;level();money();$('go').focus({preventScroll:true})}
+function card(t,x,b){$('ttl').textContent=t;$('txt').textContent=x;$('go').textContent=b;$('card').className=mode;$('card').hidden=false;level();money();$('go').focus({preventScroll:true})}
 const fmt=n=>n.toLocaleString('pt-BR');
 function money(){document.querySelectorAll('.bal').forEach(e=>e.textContent=fmt(coins()));if(!$('shop').hidden)shelf();if($('card').className=='menu')gravura()}
 // ---------- loja ----------
@@ -4320,6 +4336,8 @@ $('shelf').onclick=e=>{const id=e.target.closest('button')?.dataset.id,i=ITEMS.f
   bag[tab]=id;bag.t=Date.now();save();money()};
 for(const k of['boat','skin'])$('t-'+k).onclick=()=>{tab=k;$('note').textContent='';shelf()};
 function shop(o){$('shop').hidden=!o;$('card').hidden=o;if(o){$('note').textContent='';money();$('back').focus({preventScroll:true})}else{money();$('store').focus({preventScroll:true})}}
+function conf(o){$('conf').hidden=!o;$('card').hidden=o;$(o?'cback':'opc').focus({preventScroll:true});if(o)$('conf').scrollTop=0}
+$('opc').onclick=()=>conf(true);$('cback').onclick=()=>conf(false);
 $('store').onclick=()=>shop(true);$('back').onclick=()=>shop(false);
 function hud(){const m=metres();$('score').textContent=score().toLocaleString('pt-BR');$('info').textContent=m.toLocaleString('pt-BR')+' m · '+S.fish+(S.fish==1?' peixe':' peixes');$('coins').textContent=fmt(S.coin);
   $('bar').style.width=S.L/MAXL*100+'%';$('light').className=S.L<10?'low':'';$('far').textContent='Farol '+S.far+' a '+Math.max(0,S.far*GAP/10-m)+' m'}
@@ -4332,12 +4350,12 @@ Manobras: ${S.man} · Caldos: ${S.falls}
 Obstáculos vencidos: ${S.over} · Batidas: ${S.hits}
 Recorde: ${best.toLocaleString('pt-BR')}`,'Jogar de novo')}
 function pause(){if(mode!='play')return;mode='pause';hold=false;save();card('Pausa','O sol espera por você.','Continuar')}
-function go(){if(!$('shop').hidden)return;if(mode=='over'&&performance.now()-ended<500)return;wake();if(mode!='pause')reset();mode='play';hold=false;$('card').hidden=true;level();cv.focus({preventScroll:true})}
+function go(){if(!$('shop').hidden||!$('conf').hidden)return;if(mode=='over'&&performance.now()-ended<500)return;wake();if(mode!='pause')reset();mode='play';hold=false;$('card').hidden=true;level();cv.focus({preventScroll:true})}
 $('go').onclick=go;$('pau').onclick=()=>mode=='pause'?go():pause();
 const sl=()=>{$('snd').textContent='Som: '+(sound?'sim':'não');$('snd').setAttribute('aria-pressed',sound)};sl();
 const ml=()=>{$('mus').textContent='Música: '+(music?'sim':'não');$('mus').setAttribute('aria-pressed',music)};ml();
 $('mus').onclick=()=>{music=!music;ml();level();try{localStorage.setItem('caramelo-musica',music?1:0)}catch(e){}};
-$('snd').onclick=()=>{sound=!sound;sl();level();try{localStorage.setItem('caramelo-som',sound?1:0)}catch(e){}if(mode=='play')cv.focus()};
+$('snd').onclick=()=>{sound=!sound;sl();level();sessao();try{localStorage.setItem('caramelo-som',sound?1:0)}catch(e){}if(mode=='play')cv.focus()};
 let sw=null,downT=0;const tap=()=>{if(hold&&performance.now()-downT<190)jump();hold=false}; // curto = pulo, longo = mergulho
 const pts=new Map();let two=0;
 cv.onpointerdown=e=>{e.preventDefault();pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size>1){two=1;hold=false;sw=null;return}if(mode=='play'){hold=true;downT=performance.now();sw={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
@@ -4345,7 +4363,7 @@ cv.onpointerdown=e=>{e.preventDefault();pts.set(e.pointerId,[e.clientX,e.clientY
 cv.onpointermove=e=>{if(two){if(pts.has(e.pointerId)){const vao=()=>{const[a,b]=[...pts.values()];return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0},x=pts.get(e.pointerId)[0],a=vao();pts.set(e.pointerId,[e.clientX,e.clientY]);const b=vao();CENA.turn((e.clientX-x)*.005);if(a>20&&b>20){CENA.setDist(CENA.dist*a/b);cd()}}return}if(!sw)return;const x=e.clientX-sw.x,y=e.clientY-sw.y;if(Math.max(Math.abs(x),-y)<32)return;
   trick(-y>Math.abs(x)?'salto':x<0?'mortal':'pirueta');sw=null;hold=false};
 const solta=e=>{pts.delete(e.pointerId);const t=two;if(!pts.size)two=0;return t};cv.onpointerup=e=>{if(solta(e))return;tap();sw=null};cv.onpointercancel=e=>{solta(e);hold=false;sw=null};cv.oncontextmenu=e=>e.preventDefault();
-addEventListener('keydown',e=>{if(e.repeat&&e.code=='Space')e.preventDefault();if(e.code=='Escape'&&!$('shop').hidden)return shop(false);if(e.code=='KeyP'||e.code=='Escape'){if(!e.repeat)mode=='pause'?go():pause();return}
+addEventListener('keydown',e=>{if(e.repeat&&e.code=='Space')e.preventDefault();if(e.code=='Escape'&&!$('shop').hidden)return shop(false);if(!$('conf').hidden){if(e.code=='Escape')conf(false);return}if(e.code=='KeyP'||e.code=='Escape'){if(!e.repeat)mode=='pause'?go():pause();return}
   if(e.code=='KeyQ'||e.code=='KeyE')CENA.turn(e.code=='KeyQ'?.12:-.12);
   const k={ArrowLeft:'mortal',KeyA:'mortal',ArrowRight:'pirueta',KeyD:'pirueta',ArrowUp:'salto',KeyW:'salto'}[e.code];
   if(k&&mode=='play'){e.preventDefault();if(!e.repeat)trick(k);return}
@@ -4355,7 +4373,7 @@ addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>
 let SR=0;
 function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;G.setTransform(d,0,0,d,0,0);SR=parseFloat(getComputedStyle($('hud')).borderRightWidth)||0;CENA.fit()}
 addEventListener('resize',size);size();
-$('ver').onclick=()=>{const a=$('card').classList.toggle('ajuda');$('ver').textContent=a?'Voltar':'Controles';$('ver').setAttribute('aria-expanded',a)};
+
 // tela cheia: some com a barra do navegador ou do aplicativo, quando ele permite
 const D0=document,FE=D0.documentElement,podeCheia=!!(D0.fullscreenEnabled&&FE.requestFullscreen);let quer=true;try{quer=localStorage.getItem('caramelo-cheia')!='nao'}catch(e){}
 const cheia=()=>{try{return FE.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}};
@@ -4382,7 +4400,7 @@ function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/
 function start(d){$('erro').remove();try{merge(JSON.parse(localStorage.getItem('caramelo-bolsa')))}catch(e){}best=bag.best=Math.max(best,bag.best);$('txt').textContent=VERSO;$('card').className='menu';money();link();if(d&&d.run){reset(d.run);mode='pause';card('Pausa','O jogo foi atualizado. Sua viagem continua de onde parou.','Continuar')}else{reset();S.L=MAXL*.62}requestAnimationFrame(frame)}
 // quem hospeda o jogo (aplicativo ou site) chama isto quando existe uma versão mais nova
 window.novaVersao=(nome,fazer)=>{const b=$('upd');b.textContent='Atualizar para a versão '+String(nome).slice(0,12);b.hidden=false;b.onclick=()=>{keep();fazer?fazer():location.href='caramelo://atualizar'}};
-window.voltar=()=>{if(!$('shop').hidden){shop(false);return true}if(mode=='play'){pause();return true}return false};
+window.voltar=()=>{if(!$('conf').hidden){conf(false);return true}if(!$('shop').hidden){shop(false);return true}if(mode=='play'){pause();return true}return false};
 // baixar: a página guarda uma cópia completa do jogo em jogo.txt, com as fontes dentro
 (async()=>{try{const d=await window.claude?.use?.('downloads');if(!d)return;const b=$('dl');b.hidden=false;let copy=fetch('jogo.txt').then(r=>r.ok?r.text():Promise.reject());copy.catch(()=>{});
   b.onclick=async()=>{try{const data=await copy.catch(()=>copy=fetch('jogo.txt').then(r=>r.ok?r.text():Promise.reject()));await d.save({filename:'caramelo-ao-mar.html',data});b.textContent='Baixado!'}
