@@ -439,7 +439,8 @@ acha moeda e valor.`;
 
 function draw(t){
   const l=S.L/MAXL,by=H*.66,base=Math.min(H/640,W/620,1.5);
-  const zw=Math.max(.12,Math.min(1,(by-90)/(Math.max(1,130-S.y)*base))); // nos vales fundos S.y passa de 130: sem o limite o zoom fica negativozoom+=(zw-zoom)*(zw<zoom?.12:.03);
+  // nos vales fundos S.y passa de 130: sem os limites o zoom fica negativo e a imagem quebra
+  const zw=Math.max(.12,Math.min(1,(by-90)/(Math.max(1,130-S.y)*base)));zoom+=(zw-zoom)*(zw<zoom?.12:.03);
   const k=base*zoom,ox=W*.27,X=x=>(x-S.x)*k+ox,Y=y=>y*k+by,hz=by-70*base;
   g.fillStyle=grad(0,hz,sh(1,l),sh(2,l));g.fillRect(0,0,W,hz+2);
   if(l<.35){g.globalAlpha=1-l/.35;for(let i=0;i<70;i++)ell((i*197.3)%W,(i*i*31.7)%(hz*.8),i%3?1:1.9,i%3?1:1.9,'#fff');g.globalAlpha=1}
