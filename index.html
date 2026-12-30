@@ -4840,7 +4840,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
   $('ib').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true;d.close()};
   // versão nova: compara com versao.json ao abrir e ao voltar para o jogo
-  const VERSAO=15,ver=async()=>{try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.codigo>VERSAO)novaVersao(v.nome,()=>location.replace('./?v='+Number(v.codigo)))}catch(e){}};
+  const VERSAO=16,ver=async()=>{try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.codigo>VERSAO)novaVersao(v.nome,()=>location.replace('./?v='+Number(v.codigo)))}catch(e){}};
   ver();document.addEventListener('visibilitychange',()=>document.hidden||ver());
   if('serviceWorker'in navigator&&location.protocol=='https:'||location.hostname=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
