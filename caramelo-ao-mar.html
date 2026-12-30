@@ -37,7 +37,7 @@ h1{font:400 clamp(34px,8vw,50px)/1 Chango,Nunito,sans-serif;margin:12px 0 10px;c
 .over #txt::first-line{font-weight:900;font-size:22px}
 .over #gravura,.pause #gravura{display:none}
 .over section{max-width:480px}.over #miolo{grid-template-columns:minmax(0,1fr)}
-#keys{text-align:left}#keys[hidden]{display:none}#kh{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:4px solid #0b3147;padding-bottom:8px}#keys h2{font-size:22px}#kh>div{display:flex;gap:8px}#mus,#dl{min-height:44px;font-size:15px;padding:0 12px;border:3px solid #0b3147;border-radius:9px;box-shadow:none;background:var(--wood),#147a73;color:#fff}#mus{background:var(--wood),#ffd05a;color:#0b3147}#mus[aria-pressed=false]{background:var(--wood),#dccfae}#dl[hidden]{display:none}
+#keys{text-align:left}#keys[hidden]{display:none}#kh{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:4px solid #0b3147;padding-bottom:8px}#keys h2{font-size:22px}#kh>div{display:flex;gap:8px}#acts #upd{flex:1 0 100%;min-height:50px;font-size:18px;background:var(--wood),#147a73;color:#fff}#acts #upd[hidden]{display:none}#mus,#dl{min-height:44px;font-size:15px;padding:0 12px;border:3px solid #0b3147;border-radius:9px;box-shadow:none;background:var(--wood),#147a73;color:#fff}#mus{background:var(--wood),#ffd05a;color:#0b3147}#mus[aria-pressed=false]{background:var(--wood),#dccfae}#dl[hidden]{display:none}
 #keys ul{list-style:none;margin:0;padding:0}#keys li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:2px dashed #0b314744;line-height:1.2}#keys li:last-child{border:0}
 #keys svg{width:38px;height:38px;display:block}#keys b{font-weight:900;font-size:16px}#keys small{display:block;font-size:14px}#keys span{font-size:14px;text-align:right}
 #go,#store,#shop button{background-image:var(--wood)}
@@ -76,7 +76,7 @@ h1{text-wrap:balance}
 <div id="card" class="menu"><section><div id="folha"><div class="dentes"></div><div id="miolo">
 <div id="capa"><canvas id="gravura" width="960" height="430" role="img" aria-label="Gravura do seu cachorro no barco escolhido, com o sol se pondo"></canvas>
 <h1 id="ttl">Caramelo ao mar</h1><p id="txt"></p>
-<div id="acts"><button id="go">Zarpar</button><button id="store">Loja <span class="coin"></span><b class="bal">0</b></button></div></div>
+<div id="acts"><button id="upd" hidden>Atualizar o jogo</button><button id="go">Zarpar</button><button id="store">Loja <span class="coin"></span><b class="bal">0</b></button></div></div>
 <div id="keys"><div id="kh"><h2>Controles</h2><div><button id="mus" aria-pressed="true">Música: sim</button><button id="dl" hidden>Baixar</button></div></div><ul></ul></div></div><div class="dentes"></div></div></section></div>
 <div id="shop" role="dialog" aria-label="Loja" hidden><header><button id="back">Voltar</button><h2>Loja</h2><div class="purse"><span class="coin"></span><b class="bal">0</b></div></header>
 <div id="tabs" role="tablist"><button id="t-boat" role="tab" aria-selected="true">Barcos</button><button id="t-skin" role="tab" aria-selected="false">Cachorro</button><span id="note" role="status"></span></div><ul id="shelf"></ul></div>
@@ -548,6 +548,8 @@ function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
     if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0}
   draw(tick);$('hud').style.visibility=mode=='menu'?'hidden':'';hud();requestAnimationFrame(frame)}
 function start(d){try{merge(JSON.parse(localStorage.getItem('caramelo-bolsa')))}catch(e){}best=bag.best=Math.max(best,bag.best);$('txt').textContent=VERSO;$('card').className='menu';money();link();if(d&&d.run){reset(d.run);mode='pause';card('Pausa','O jogo foi atualizado. Sua viagem continua de onde parou.','Continuar')}else{reset();S.L=MAXL*.62}requestAnimationFrame(frame)}
+// quem hospeda o jogo (aplicativo ou site) chama isto quando existe uma versão mais nova
+window.novaVersao=(nome,fazer)=>{const b=$('upd');b.textContent='Atualizar para a versão '+String(nome).slice(0,12);b.hidden=false;b.onclick=()=>{keep();fazer?fazer():location.href='caramelo://atualizar'}};
 window.voltar=()=>{if(!$('shop').hidden){shop(false);return true}if(mode=='play'){pause();return true}return false};
 // baixar: a página guarda uma cópia completa do jogo em jogo.txt, com as fontes dentro
 (async()=>{try{const d=await window.claude?.use?.('downloads');if(!d)return;const b=$('dl');b.hidden=false;let copy=fetch('jogo.txt').then(r=>r.ok?r.text():Promise.reject());copy.catch(()=>{});
