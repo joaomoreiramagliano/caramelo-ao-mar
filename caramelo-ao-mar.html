@@ -95,8 +95,8 @@ body:has(#card:not([hidden])) #hud{opacity:0}
 #card.menu h1{margin:0;font-size:min(13.500vw,7.600vh);line-height:.98;color:#fff6e3;background:none;-webkit-text-stroke:.17em #0b3147;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #0b3147);text-wrap:balance}
 #card.menu #acts{pointer-events:auto;width:min(100%,440px);margin:0 auto;padding-bottom:6px}
 @media(min-width:700px),(max-height:480px) and (orientation:landscape){#card.menu #capa{width:min(44%,460px);justify-content:center;gap:clamp(12px,4vh,30px);padding:10px 0 10px max(18px,4vw)}#card.menu h1{font-size:min(5.300vw,14vh,62px)}#card.menu #acts{margin:0;width:100%}}
-#acts #inicio{grid-column:1/-1;min-height:50px;font-size:17px;background:var(--wood),#147a73;color:#fff}#card:not(.over) #inicio{display:none}
-@media(max-height:480px) and (orientation:landscape){#card.over #acts #go{grid-column:auto;padding:0 2px}#card.over #acts #inicio{grid-column:auto;grid-row:1;min-height:50px;font-size:15px;padding:0 2px}}
+#acts #inicio{grid-column:1/-1;min-height:50px;font-size:17px;background:var(--wood),#147a73;color:#fff}#card.menu #inicio{display:none}
+@media(max-height:480px) and (orientation:landscape){#card:not(.menu) #acts #go{grid-column:auto;padding:0 2px}#card:not(.menu) #acts #inicio{grid-column:auto;grid-row:1;min-height:50px;font-size:15px;padding:0 2px}}
 #card.menu #acts:has(#upd:not([hidden])) #dl{display:none}
 /* recorte da câmera e cantos: o mar vai até a borda, os botões ficam na parte segura */
 :root{--ct:env(safe-area-inset-top,0px);--cr:env(safe-area-inset-right,0px);--cb:env(safe-area-inset-bottom,0px);--cl:env(safe-area-inset-left,0px)}
@@ -4614,7 +4614,7 @@ const draw=CENA.draw;
 
 // ---------- interface ----------
 function say(s,d=1.3){$('msg').textContent=s;$('msg').style.opacity=1;msgT=d}
-function card(t,x,b){$('ttl').textContent=t;$('txt').textContent=x;$('go').textContent=b;$('card').className=mode;$('card').hidden=false;level();money();$('go').focus({preventScroll:true})}
+function card(t,x,b){$('ttl').textContent=t;$('txt').textContent=x;$('go').textContent=b;$('card').className=mode;$('card').hidden=false;inicio();level();money();$('go').focus({preventScroll:true})}
 const fmt=n=>n.toLocaleString('pt-BR');
 function money(){document.querySelectorAll('.bal').forEach(e=>e.textContent=fmt(coins()));if(!$('shop').hidden)shelf();}
 // ---------- loja ----------
@@ -4636,7 +4636,8 @@ $('opc').onclick=()=>conf(true);$('cback').onclick=()=>conf(false);
 $('store').onclick=()=>shop(true);$('back').onclick=()=>shop(false);
 function hud(){const m=metres();$('score').textContent=score().toLocaleString('pt-BR');$('info').textContent=m.toLocaleString('pt-BR')+' m · '+S.fish+(S.fish==1?' peixe':' peixes');$('coins').textContent=fmt(S.coin);
   $('bar').style.width=S.L/MAXL*100+'%';$('light').className=S.L<10?'low':'';$('far').textContent='Farol '+S.far+' a '+Math.max(0,S.far*GAP/10-m)+' m'}
-let ended=0;function over(){ended=performance.now();mode='over';hold=false;const p=score(),rec=p>best;const bonus=Math.floor(p/200);bag.earned+=bonus;if(rec){best=bag.best=p;try{localStorage.setItem('caramelo-best',p)}catch(e){}}save();
+function premio(){const p=score(),rec=p>best,bonus=Math.floor(p/200);bag.earned+=bonus;if(rec){best=bag.best=p;try{localStorage.setItem('caramelo-best',p)}catch(e){}}save();return{p,rec,bonus}}
+let ended=0;function over(){ended=performance.now();mode='over';hold=false;const{p,rec,bonus}=premio();
   tone(330,.3);tone(220,.5,'sine',.25);msgT=0;$('msg').style.opacity=0;
   card(rec?'Novo recorde!':'Anoiteceu',`${p.toLocaleString('pt-BR')} pontos em ${metres().toLocaleString('pt-BR')} m
 Moedas: ${S.coin} pegas + ${bonus} de bônus
@@ -4646,8 +4647,10 @@ Obstáculos vencidos: ${S.over} · Batidas: ${S.hits}
 Recorde: ${best.toLocaleString('pt-BR')}`,'Jogar de novo')}
 function pause(){if(mode!='play')return;mode='pause';hold=false;save();card('Pausa','O sol espera por você.','Continuar')}
 function go(){if(!$('shop').hidden||!$('conf').hidden)return;if(mode=='over'&&performance.now()-ended<500)return;wake();if(mode=='menu'&&!calm)$('gl').animate?.([{opacity:0},{opacity:1}],500);if(mode!='pause')reset();mode='play';hold=false;$('card').hidden=true;level();cv.focus({preventScroll:true})}
-// no fim do jogo, volta para o porto
-function menu(){if(mode!='over'||performance.now()-ended<500)return;tone(520,.08);mode='menu';reset();if(!calm)$('gl').animate?.([{opacity:0},{opacity:1}],500);card('Caramelo ao mar',VERSO,'Zarpar')}
+// no fim do jogo ou no pause, volta para o porto. No pause pede dois toques, porque a viagem termina ali; os pontos valem para o recorde
+let certeza=0;const inicio=()=>{clearTimeout(certeza);certeza=0;$('inicio').textContent='Voltar ao menu'};
+function menu(){if(mode!='over'&&mode!='pause'||performance.now()-ended<500)return;
+  if(mode=='pause'){if(!certeza){$('inicio').textContent='Sair da viagem?';certeza=setTimeout(inicio,3500);tone(330,.08);return}premio()}inicio();tone(520,.08);mode='menu';reset();if(!calm)$('gl').animate?.([{opacity:0},{opacity:1}],500);card('Caramelo ao mar',VERSO,'Zarpar')}
 $('inicio').onclick=menu;$('go').onclick=go;$('pau').onclick=()=>mode=='pause'?go():pause();
 const sl=()=>{$('snd').textContent='Som: '+(sound?'sim':'não');$('snd').setAttribute('aria-pressed',sound)};sl();
 const ml=()=>{$('mus').textContent='Música: '+(music?'sim':'não');$('mus').setAttribute('aria-pressed',music)};ml();
