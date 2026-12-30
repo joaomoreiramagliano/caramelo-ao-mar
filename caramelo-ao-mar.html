@@ -355,7 +355,7 @@ tubarao(b,t){const q=calm?0:Math.sin(t*(b>9?11:6)),j=b>9?3:0; // q: rabo batendo
   pth('M3-15Q24-19 43-17L41-5Q24-1 5-4Z','#e8303f');line('M5-5Q24-2 41-6','#ffd84d',2.500);line('M23-3Q26 8 22 18','#b81f30',3); // manta e cinta
   ell(68,-9,4.600,4.800,'#fff');ell(69.300,-8.600,2.700,3.200,'#0b3147');ell(70.300,-10,1,1,'#fff');line('M62-14.500L74-13','#33505f',2.600);ell(85,-10,1.300,.900,'#33505f')}};
 const HAT={
-orelha(){ell(4,-3,3.600,4,'#d9a05a');ell(4.500,-3,2.200,2.900,'#1a1212');ell(5.300,-4,.900,.900,'#fff');line('M15 5Q18 7 21 5','#5b504b',1.300)},
+orelha(f){ell(4,-3,3.600,4,'#d9a05a');ell(4.500,-3,2.200,2.900,'#1a1212');ell(5.300,-4,.900,.900,'#fff');if(!f)line('M15 5Q18 7 21 5','#5b504b',1.300)},
 malhado(){ell(-3,-7,6,4.500,'#3b3030');ell(4,-3,2.500,3,'#2a1a1a');ell(4.800,-4,.900,.900,'#fff')},
 marujo(){pth('M-14-9Q-17-22 0-23Q15-22 12-10Z','#fff');pth('M-14-12Q0-7 13-13L12.500-7.500Q0-3-14-7Z','#2b5fb8');ell(1,-17,2.500,2.500,'#ffd84d')},
 cangaceiro(){pth('M-23-7Q-24-31 0-33Q24-31 21-8Q0-15-23-7Z','#8a4f24');pth('M-15-9Q0-21 14-10Q0-14-15-9Z','#5c3012');line('M-20-10Q0-18 19-11','#ffd84d',2);for(const[x,y]of[[-12,-21],[0,-25],[12,-21]]){g.save();g.translate(x,y);pth('M0-4L1.200-1.200L4 0L1.200 1.200L0 4L-1.200 1.200L-4 0L-1.200-1.200Z','#ffd84d');g.restore()}},
@@ -377,10 +377,10 @@ function jangada(rot,t,press,fast,bo=boat(),sk=skin(),still,part=0){g.save();g.r
   g.translate(32,-47+d);g.rotate(press?.2:-.12);
   if(sk.id=='orelha'){g.save();g.translate(4,-8);g.rotate(fast?-.25:.05);pth('M-7 2Q-5-12 6-21Q12-11 9 3Z','#252120');pth('M0 0Q1-9 6-15Q9-8 7 1Z','#8f6a61');g.restore()} // orelha de trás, em pé
   ell(0,0,14,12.500,coat);ell(12,4,9.500,6.500,belly);ell(20,1,3.600,3,'#2a1a1a');
-  ell(4,-3,2.500,3,'#2a1a1a');ell(4.800,-4,.900,.900,'#fff');HAT[sk.id]?.();
+  ell(4,-3,2.500,3,'#2a1a1a');ell(4.800,-4,.900,.900,'#fff');HAT[sk.id]?.(fast);
   const e=fast?-.7:0;g.save();g.translate(-6,-7);g.rotate(sk.id=='orelha'?e*.35:-e);if(sk.id=='orelha'){pth('M-9 7Q-12-6-7-13Q2-18 7-9Q8 0 3 5Q-4 9-9 7Z',ear);pth('M-8-12Q-2-20 6-13Q10-6 6 4Q0 1-4-4Q-8-8-8-12Z','#4a4340');line('M-7-12Q-1-18 5-12','#5f5651',1.200)} // meio caída, com a ponta dobrada
   else pth('M4-3Q-10-6-13 8Q-9 14-3 9Q2 4 6 2Z',ear);g.restore();
-  if(fast)pth('M9 8Q12 18 16 8Z','#ff7d8a');
+  if(fast){pth('M7.500 5Q14 8 20.500 5Q20.500 10.500 15.500 12Q9.500 11.500 7.500 5Z','#5a1f24');pth('M11.500 9.500Q14.500 7.300 18.500 7.800Q20.500 11.500 19.500 15.500Q17.500 18.500 15 15.800Q14.500 12 11.500 9.500Z','#ff7d8a');line('M16.300 9.500Q17.500 12 17.300 14.500','#d9536a',.900)} // boca aberta, língua para fora
   g.restore()}
 // barco emborcado e cachorro nadando, com o anel que mostra quanto falta para desvirar
 function caldo(t){const a=Math.atan(wave(S.x).s),e=x=>x*x*(3-2*x),i=e(Math.min(1,S.we/.35)),o=e(Math.max(0,1-S.wipe/.3)),roll=(i+o)*Math.PI,out=i*(1-o),b=calm?0:Math.sin(t*7)*3;
