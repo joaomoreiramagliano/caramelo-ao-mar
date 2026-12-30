@@ -152,11 +152,11 @@ const moedas=i=>{const p=P[i],o=[];if(i<6)return o;const r=rnd(i,2),q=rnd(i,7);
   return o};
 let coinCache={};const coinsAt=i=>coinCache[i]||(coinCache[i]=moedas(i));
 function reset(s){coinCache={};S=s||{seed:Math.random()*1e9|0,x:0,y:0,vx:300,vy:0,air:0,L:MAXL,far:1,pts:0,fish:0,dives:0,combo:0,got:{}};
-  S.tr??=null;S.done??=[];S.man??=0;S.falls??=0;S.up??=0;S.dj??=0;S.sq??=0;S.hits??=0;S.over??=0;S.und??=0;S.dep??=0;S.ch??=0;S.br??=0;S.coin??=0;S.under??=0;S.T??=0;S.inv??=0;jumpT=0;want=null;P=[];fishCache={};bits=[];trail=[];grow(3000);if(!s){S.x=P[4].x;S.y=P[4].y;S.x0=S.x}zoom=1}
+  S.tr??=null;S.done??=[];S.man??=0;S.falls??=0;S.up??=0;S.dj??=0;S.sq??=0;S.hits??=0;S.over??=0;S.und??=0;S.dep??=0;S.ch??=0;S.br??=0;S.coin??=0;S.under??=0;S.T??=0;S.inv??=0;S.wipe??=0;S.we??=0;S.wt??=0;S.shake??=0;jumpT=0;want=null;P=[];fishCache={};bits=[];trail=[];grow(3000);if(!s){S.x=P[4].x;S.y=P[4].y;S.x0=S.x}zoom=1}
 const metres=()=>Math.max(0,Math.floor((S.x-S.x0)/10)),score=()=>metres()+S.pts;
 
 // ---------- pulo e pedras ----------
-let jumpT=0;const jump=()=>{if(mode=='play')jumpT=.15}; // o pedido espera um instante, para quem toca logo antes de pousar
+let jumpT=0;const jump=()=>{if(mode=='play'){if(S.wipe>0)paddle();else jumpT=.15}}; // o pedido espera um instante, para quem toca logo antes de pousar
 const onSea=()=>S.air<.1&&!S.up;
 function jumps(dt){
   S.sq=Math.max(0,S.sq-dt);if(jumpT<=0)return;
@@ -188,19 +188,30 @@ function obstacles(dt,i){S.inv=Math.max(0,S.inv-dt);
 // ---------- manobras ----------
 const TR={mortal:{n:'Mortal',d:.55,p:60},pirueta:{n:'Pirueta',d:.42,p:40},salto:{n:'Salto do caramelo',d:.48,p:50}};
 let want=null,wantT=0;
-function trick(k){if(mode=='play'){if(k=='salto'&&onSea())return jump();want=k;wantT=.22}} // pedido vale por um instante, para quem aperta antes de decolar
+function trick(k){if(mode=='play'){if(S.wipe>0)return paddle();if(k=='salto'&&onSea())return jump();want=k;wantT=.22}} // pedido vale por um instante, para quem aperta antes de decolar
 function tricks(dt){
   if(S.tr){S.tr.p+=dt/TR[S.tr.k].d*(boat().spin||1);if(S.tr.p>=1){S.done.push(S.tr.k);tone(520+S.done.length*110,.09);S.tr=null}}
   if(want&&(wantT-=dt)<=0)want=null;
   if(want&&!S.tr&&S.air>.05&&wave(S.x).y-S.y>8){S.tr={k:want,p:0};want=null;tone(300,.12,'triangle')}}
 const worth=()=>S.done.reduce((a,k)=>a+TR[k].p,0)*new Set(S.done).size; // variar multiplica
 function land(v){ // devolve a velocidade depois do pouso
-  const fell=S.tr&&S.tr.p<.85;if(S.tr&&!fell)S.done.push(S.tr.k);S.tr=null;
-  if(fell){S.done=[];S.combo=0;S.falls++;say('Caldo!');tone(110,.35,'sawtooth');splash(S.x,S.y,34);return v*.5}
+  const p=S.tr?S.tr.p:1,fell=p<.7,torto=!fell&&p<.88;if(S.tr&&!fell)S.done.push(S.tr.k);S.tr=null;
+  if(fell){capsize();return v*.6}
+  if(torto){const w=Math.round(worth()/2),n=S.done.length;S.pts+=w;S.man+=n;S.done=[];say('Quase caiu! +'+w);tone(240,.15,'triangle');S.shake=.35;return v*.85}
   if(S.done.length){const p=worth(),n=S.done.length,m=new Set(S.done).size;S.pts+=p;S.man+=n;S.L=Math.min(MAXL,S.L+n*.2);
     say((n>1?n+' manobras':TR[S.done[0]].n)+(m>1?' ×'+m:'')+' +'+p);tone(660,.1);tone(880,.18,'sine',.09);S.done=[];return v+40*n}
   return v}
 
+// ---------- caldo ----------
+// A jangada vira e o cachorro cai na água. Toques rápidos desviram antes; com três ou mais, ele volta com embalo.
+const CALDO=1.6,GRITO=['Caldo!','Que caldo!','Tomou um caldo!'];
+function capsize(){S.done=[];S.combo=0;S.falls++;S.wipe=CALDO;S.we=0;S.wt=0;S.inv=CALDO+.8;S.ch=0;S.und=0;jumpT=0;want=null;say(GRITO[S.falls%3]+' Toque rápido!',1.5);splash(S.x,S.y,40);splash(S.x+60,S.y,16,'#d9fbff');plof()}
+function paddle(){S.wt++;S.wipe=Math.max(.3,S.wipe-.26);splash(S.x+70,S.y,6);tone(300+S.wt*70,.07,'triangle')}
+function drift(dt){ // boia na superfície até desvirar
+  S.we+=dt;S.wipe-=dt;let w=wave(S.x),n=Math.hypot(1,w.s),v=Math.hypot(S.vx,S.vy);v+=(240-v)*Math.min(1,dt*2.500);S.x+=v/n*dt;w=wave(S.x);n=Math.hypot(1,w.s);
+  if(S.wipe<=0){S.wipe=0;const fast=S.wt>2;v=fast?500:340;S.shake=.8;S.sq=.22;if(fast){S.pts+=20;say('De volta com tudo! +20')}else say('De volta!');tone(392,.1);tone(fast?784:587,.18,'sine',.1);splash(S.x,w.y,18)}
+  S.y=w.y;S.vx=v/n;S.vy=v*w.s/n;S.air=S.up=S.dj=0;
+  if(!calm&&Math.random()<dt*22)bits.push({x:S.x+(Math.random()*80-30),y:S.y+30,vx:S.vx,vy:-50,t:.5,c:'#d9fbff',up:1})}
 // ---------- mergulho ----------
 // No ar, segurar carrega o mergulho (S.ch). Entrar acompanhando a descida afunda o barco enquanto houver fôlego (S.br);
 // soltar devolve tudo num salto. A física anda na superfície; S.dep é a profundidade em que o barco aparece.
@@ -218,8 +229,10 @@ function aim(){let{x,y,vx,vy}=S;const o=[];for(let i=0;i<110;i++){vy+=1750/60;x+
 
 function step(dt,press,live){
   S.T+=dt;S.dep+=((S.und?54:0)-S.dep)*Math.min(1,dt*13);
-  if(live){jumps(dt);tricks(dt)}
-  if(S.und)under(dt,press);
+  if(S.shake>0){S.shake-=dt;if(!calm&&Math.random()<dt*70)bits.push({x:S.x+30,y:S.y-50,vx:S.vx+(Math.random()-.5)*420,vy:-90-Math.random()*170,t:.45,c:'#d9fbff'})}
+  if(live&&!(S.wipe>0)){jumps(dt);tricks(dt)}
+  if(S.wipe>0)drift(dt);
+  else if(S.und)under(dt,press);
   else{
   // subindo encostado na onda, a vela puxa: a gravidade pesa menos e o barco mantém um embalo de cruzeiro
   const climb=S.air==0&&!S.up&&wave(S.x).s<-.05;
@@ -229,13 +242,13 @@ function step(dt,press,live){
     const n=Math.hypot(1,w.s),sp=Math.hypot(S.vx,S.vy);let v=(S.vx+S.vy*w.s)/n,sink=false;
     if(S.air>.3){const q=v/sp,k=w.s>.1&&S.ch>.25&&DIVE.find(d=>q>d[0]);
       splash(S.x,w.y,k?26:12);
-      if(k){v=Math.max(v,sp*.95)+k[2];S.combo++;sink=!(S.tr&&S.tr.p<.85);
+      if(k){v=Math.max(v,sp*.95)+k[2];S.combo++;sink=!(S.tr&&S.tr.p<.7);
         if(live&&sink){S.dives++;const b=k[3]*Math.min(S.combo,8);S.pts+=b;say((S.combo>2?'Vento a favor! ':'Mergulho '+k[1])+' +'+b);tone(420+Math.min(S.combo,9)*70,.16)}}
       else{S.combo=0;if(live)tone(130,.12,'triangle')}}
     if(live&&(S.tr||S.done.length))v=land(v);
     v-=v*.1*dt;if(w.s<-.05&&v<340)v+=(340-v)*3*dt;v=Math.min(1150*(boat().top||1),Math.max(w.s<-.05?250:150,v));
     S.vx=v/n;S.vy=v*w.s/n;S.y=w.y;S.air=0;S.up=S.dj=0;
-    if(sink&&press&&live){S.und=1;S.br=breath()}else S.ch=0;
+    if(S.wipe>0){}else if(sink&&press&&live){S.und=1;S.br=breath()}else S.ch=0;
     if(!calm&&v>420&&Math.random()<dt*50)splash(S.x-30,w.y,1);
   }else{S.air+=dt;S.ch=press?Math.min(1,S.ch+dt*1.9):Math.max(0,S.ch-dt*3)}
   }
@@ -253,6 +266,9 @@ function splash(x,y,n,c='#fff'){if(calm)return;for(;n--;)bits.push({x,y,vx:S.vx*
 // ---------- som ----------
 let ac;function tone(f,d,type='sine',wait=0){if(!sound||!ac)return;const t=ac.currentTime+wait,o=ac.createOscillator(),a=ac.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.3,t+d);a.gain.setValueAtTime(.12,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+
+function plof(){if(!sound||!ac)return;const n=ac.sampleRate*.7|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2.500;
+  const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;q.frequency.setValueAtTime(2400,ac.currentTime);q.frequency.exponentialRampToValueAtTime(260,ac.currentTime+.6);a.gain.value=.35;s.connect(q).connect(a).connect(ac.destination);s.start();for(let i=0;i<3;i++)tone(170+i*60,.12,'sine',.35+i*.16)}
 
 // ---------- música ----------
 // Composta para o jogo: violão dedilhado, baixo macio, flauta espaçada e mar ao fundo. 16 compassos em ré maior, A A' B A', sem fim.
@@ -337,11 +353,13 @@ marujo(){pth('M-14-9Q-17-22 0-23Q15-22 12-10Z','#fff');pth('M-14-12Q0-7 13-13L12
 cangaceiro(){pth('M-23-7Q-24-31 0-33Q24-31 21-8Q0-15-23-7Z','#8a4f24');pth('M-15-9Q0-21 14-10Q0-14-15-9Z','#5c3012');line('M-20-10Q0-18 19-11','#ffd84d',2);for(const[x,y]of[[-12,-21],[0,-25],[12,-21]]){g.save();g.translate(x,y);pth('M0-4L1.200-1.200L4 0L1.200 1.200L0 4L-1.200 1.200L-4 0L-1.200-1.200Z','#ffd84d');g.restore()}},
 mergulhador(){line('M-13-4H12','#0b3147',3);line('M-10 6Q-17 4-16-10V-27','#e8303f',4);pth('M-1-10H14Q17-10 16-4L14 2H1Q-3 2-2-6Z','#0b3147');pth('M1-8H12Q14-8 13.500-4L12 0H2Q0 0 0-5Z','#8fe3ee');ell(5,-4,2,2.500,'#2a1a1a');line('M9-7L7-1','#fff',1.200)},
 maracatu(){for(const[a,c]of[[-1,'#e8303f'],[-.6,'#1f9f8f'],[-.2,'#ffb52e'],[.2,'#e0577f'],[.6,'#2b5fb8']]){g.save();g.translate(-2,-12);g.rotate(a);pth('M0 0Q-7-16 0-33Q7-16 0 0Z',c);g.restore()}pth('M-13-8L-15-21L-7-15L-1-24L5-15L13-21L11-9Q0-4-13-8Z','#ffd84d');ell(-1,-12,2.200,2.200,'#e8303f')}};
-function jangada(rot,t,press,fast,bo=boat(),sk=skin(),still){g.save();g.rotate(rot);if(!still&&S.sq>0){const q=Math.sin(S.sq/.22*Math.PI);g.scale(1-.14*q,1+.2*q)}
+function jangada(rot,t,press,fast,bo=boat(),sk=skin(),still,part=0){g.save();g.rotate(rot);if(!still&&S.sq>0){const q=Math.sin(S.sq/.22*Math.PI);g.scale(1-.14*q,1+.2*q)}
   const k=!still&&S.tr&&S.tr.k,p=k?S.tr.p:0,[coat,tail,ear,belly]=sk.p;
   if(k=='mortal'){g.translate(0,-38);g.rotate(-TAU*p);g.translate(0,38)}
   if(k=='pirueta')g.scale(Math.cos(TAU*p)||.01,1);g.scale(1.15,1.15);
-  HULL[bo.id](fast?14:6);
+  if(part!=2)HULL[bo.id](fast?14:6);
+  if(part==1){g.restore();return}
+  if(!still&&S.shake>0){g.translate(24,-10);g.rotate(Math.sin(t*46)*.16*Math.min(1,S.shake*3));g.translate(-24,10)}
   // cachorro
   if(k=='salto'){g.translate(24,-32-78*Math.sin(Math.PI*p));g.rotate(TAU*p);g.translate(-24,32)}
   const wag=calm?0:Math.sin(t*14)*.35,d=press?6:0;
@@ -354,6 +372,14 @@ function jangada(rot,t,press,fast,bo=boat(),sk=skin(),still){g.save();g.rotate(r
   const e=fast?-.7:0;g.save();g.translate(-6,-7);g.rotate(-e);pth('M4-3Q-10-6-13 8Q-9 14-3 9Q2 4 6 2Z',ear);g.restore();
   if(fast)pth('M9 8Q12 18 16 8Z','#ff7d8a');
   g.restore()}
+// barco emborcado e cachorro nadando, com o anel que mostra quanto falta para desvirar
+function caldo(t){const a=Math.atan(wave(S.x).s),e=x=>x*x*(3-2*x),i=e(Math.min(1,S.we/.35)),o=e(Math.max(0,1-S.wipe/.3)),roll=(i+o)*Math.PI,out=i*(1-o),b=calm?0:Math.sin(t*7)*3;
+  g.save();g.rotate(a);g.translate(0,-4+b*out);g.rotate(roll);jangada(0,t,false,false,boat(),skin(),1,1);g.restore();
+  const hop=(i<1?Math.sin(i*Math.PI)*70:0)+(o>0?Math.sin(o*Math.PI)*60:0),x=74*out;
+  g.save();g.translate(x,wave(S.x+x+28).y-S.y);g.translate(28,-20-hop+34*out-b*out);g.rotate(i<1?-TAU*i:o>0?TAU*o:-.12+b*.03);g.translate(-28,20);jangada(0,t,false,true,boat(),skin(),1,2);g.restore();
+  if(out>.9){const y=wave(S.x+104).y-S.y+4;g.lineWidth=4;g.strokeStyle='#f2fffa';g.lineCap='round';g.beginPath();g.ellipse(106,y,34+b*2,8,a,0,TAU);g.stroke();
+    const f=1-S.wipe/CALDO;g.lineWidth=9;g.strokeStyle='#0b3147';g.beginPath();g.arc(106,y-92,17,0,TAU);g.stroke();g.lineWidth=6;g.strokeStyle='#ffd84d';g.beginPath();g.arc(106,y-92,17,-Math.PI/2,-Math.PI/2+TAU*f);g.stroke();
+    const k=calm?0:Math.abs(Math.sin(t*9))*4;ell(106,y-92,6+k*.6,6+k*.6,'#fff6dc')}}
 function moeda(x,y,t){g.save();g.translate(x,y);g.scale(calm?1:.35+.65*Math.abs(Math.cos(t*3+x*.01)),1);ell(0,0,12,12,'#c9701a');ell(-.5,-1,10.500,10.500,'#ffc93c');ell(0,0,7,7,'#f0a024');pth('M-1.500-5H1.500V5H-1.500Z','#fff0b0');g.restore()}
 
 // talhos de goiva: traços que afinam nas pontas e acompanham a curva f(x)
@@ -452,9 +478,10 @@ function draw(t){
   const press=hold&&mode=='play',sp=Math.hypot(S.vx,S.vy);
   g.translate(S.x,S.y+S.dep);
   if(S.ch>.1&&!S.und&&mode=='play'){g.save();g.rotate(Math.atan2(S.vy,S.vx));g.strokeStyle='#ffffffb0';g.lineWidth=3;g.beginPath();for(const y of[-62,-38,-14]){g.moveTo(-66,y);g.lineTo(-66-90*S.ch,y)}g.stroke();g.restore()}
+  if(S.wipe>0)caldo(t);else{
   if(S.inv>0)g.globalAlpha=.55+.45*Math.sin(S.inv*30);
-  jangada(Math.max(-.8,Math.min(.95,Math.atan2(S.vy,S.vx)*.85+(S.und?0:S.ch*.15))),t,press,sp>600);g.globalAlpha=1;
-  if(S.dep>3){g.globalAlpha=Math.min(.5,S.dep/108);g.save();g.beginPath();for(let i=-20;i<=20;i++)g.lineTo(i*8,wave(S.x+i*8).y-S.y-S.dep+7);g.lineTo(160,130);g.lineTo(-160,130);g.clip();const q=g.createRadialGradient(0,-38,50,0,-38,125),c=sh(4,l);q.addColorStop(0,c);q.addColorStop(1,c.replace('rgb','rgba').replace(')',',0)'));ell(0,-38,130,130,q);g.restore();g.globalAlpha=1}
+  jangada(Math.max(-.8,Math.min(.95,Math.atan2(S.vy,S.vx)*.85+(S.und?0:S.ch*.15))),t,press,sp>600);g.globalAlpha=1}
+  if(S.dep>3||S.wipe>0){g.globalAlpha=S.wipe>0?.62:Math.min(.5,S.dep/108);g.save();g.beginPath();for(let i=-20;i<=20;i++)g.lineTo(i*8,wave(S.x+i*8).y-S.y-S.dep+7);g.lineTo(160,130);g.lineTo(-160,130);g.clip();const q=g.createRadialGradient(0,-38,50,0,-38,125),c=sh(4,l);q.addColorStop(0,c);q.addColorStop(1,c.replace('rgb','rgba').replace(')',',0)'));ell(0,-38,130,130,q);g.restore();g.globalAlpha=1}
   if(S.und){const f=Math.max(0,S.br/breath());g.lineWidth=7;g.strokeStyle='#0b3147';g.beginPath();g.arc(78,-60,14,0,TAU);g.stroke();g.lineWidth=5;g.strokeStyle=f<.3?'#ff5a4a':'#8ff0ff';g.beginPath();g.arc(78,-60,14,-Math.PI/2,-Math.PI/2+TAU*f);g.stroke()}
   g.restore();
   // placa com o próximo obstáculo que ainda está fora da tela
