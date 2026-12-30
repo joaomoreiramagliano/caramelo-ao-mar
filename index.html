@@ -446,7 +446,7 @@ acha moeda e valor.`;
 
 function draw(t){
   const l=S.L/MAXL,by=H*.66,base=Math.min(H/640,W/620,1.5);
-  const zw=Math.min(1,(by-90)/((130-S.y)*base));zoom+=(zw-zoom)*(zw<zoom?.12:.03);
+  const zw=Math.max(.12,Math.min(1,(by-90)/(Math.max(1,130-S.y)*base))); // nos vales fundos S.y passa de 130: sem o limite o zoom fica negativozoom+=(zw-zoom)*(zw<zoom?.12:.03);
   const k=base*zoom,ox=W*.27,X=x=>(x-S.x)*k+ox,Y=y=>y*k+by,hz=by-70*base;
   g.fillStyle=grad(0,hz,sh(1,l),sh(2,l));g.fillRect(0,0,W,hz+2);
   if(l<.35){g.globalAlpha=1-l/.35;for(let i=0;i<70;i++)ell((i*197.3)%W,(i*i*31.7)%(hz*.8),i%3?1:1.9,i%3?1:1.9,'#fff');g.globalAlpha=1}
@@ -563,14 +563,15 @@ function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeig
 addEventListener('resize',size);size();
 const bot=()=>wave(S.x).s>.08&&(S.air==0||S.vy>0)||S.air>.25&&S.vy>0&&wave(S.x+S.vx*.15).s>.1;
 let last=0,acc=0;
-function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
+function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
   const run=mode=='play'||mode=='menu'&&!calm;
   if(run){tick+=dt;acc+=dt;while(acc>=1/120){acc-=1/120;step(1/120,mode=='play'?hold:bot(),mode=='play');if(mode=='over')break}
     if(mode=='menu')S.L=MAXL*.62;
     trail.push([S.x,S.y]);if(trail.length>22)trail.shift();
     for(const p of bits){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.up?-60:700)*dt}bits=bits.filter(p=>p.t>0);
     if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0}
-  draw(tick);$('hud').style.visibility=mode=='menu'?'hidden':'';hud();requestAnimationFrame(frame)}
+  try{draw(tick)}catch(e){console.error(e);size();zoom=1} // um erro de desenho perde um quadro, não o jogo
+  $('hud').style.visibility=mode=='menu'?'hidden':'';hud()}
 function start(d){try{merge(JSON.parse(localStorage.getItem('caramelo-bolsa')))}catch(e){}best=bag.best=Math.max(best,bag.best);$('txt').textContent=VERSO;$('card').className='menu';money();link();if(d&&d.run){reset(d.run);mode='pause';card('Pausa','O jogo foi atualizado. Sua viagem continua de onde parou.','Continuar')}else{reset();S.L=MAXL*.62}requestAnimationFrame(frame)}
 // quem hospeda o jogo (aplicativo ou site) chama isto quando existe uma versão mais nova
 window.novaVersao=(nome,fazer)=>{const b=$('upd');b.textContent='Atualizar para a versão '+String(nome).slice(0,12);b.hidden=false;b.onclick=()=>{keep();fazer?fazer():location.href='caramelo://atualizar'}};
@@ -599,7 +600,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
   $('ib').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true;d.close()};
   // versão nova: compara com versao.json ao abrir e ao voltar para o jogo
-  const VERSAO=5,ver=async()=>{try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.codigo>VERSAO)novaVersao(v.nome,()=>location.replace('./?v='+Number(v.codigo)))}catch(e){}};
+  const VERSAO=6,ver=async()=>{try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.codigo>VERSAO)novaVersao(v.nome,()=>location.replace('./?v='+Number(v.codigo)))}catch(e){}};
   ver();document.addEventListener('visibilitychange',()=>document.hidden||ver());
   if('serviceWorker'in navigator&&location.protocol=='https:'||location.hostname=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
