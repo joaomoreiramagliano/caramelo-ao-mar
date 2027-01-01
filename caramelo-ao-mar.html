@@ -4337,7 +4337,7 @@ regia(g){const pr=[[0,-.12],[1.700,-.1],[2.050,.05],[2.150,.5],[2.050,.5],[1.950
   for(const[n,a,s,c]of[[8,.95,1.150,'#e0577f'],[7,.6,1.250,'#f27fa0'],[5,.25,1.300,'#ffb3c6']])for(let i=0;i<n;i++){const q=new T.Group();q.position.set(-1.100,.2,0);q.rotation.y=i*TAU/n+a;add(q,ball(.09,s*.62,.34).translate(0,s*.62,0),c,.12,0,0,{r:[0,0,-a],w:.03});g.add(q)}add(g,ball(.28,.4,.28),'#ffd84d',-1.100,.7,0);g.seat=[1.050,.26]},
 papel(g){const m=toon('#fffdf4',{side:T.DoubleSide}),facet=q=>{q=q.toNonIndexed();q.computeVertexNormals();return q},A=[2.900,1.150,0],B=[-2.900,1.150,0],C=[1.500,-.35,0],D=[-1.500,-.35,0],E=[0,.35,1.050],F=[0,.35,-1.050],tri=(...f)=>f.flat(3);
   add(g,geom(tri([[A,E,C],[E,D,C],[E,B,D],[A,C,F],[F,C,D],[F,D,B]])),m,0,.25,0,{w:0});{const q=new T.BufferGeometry().setFromPoints([A,E,E,B,B,F,F,A,C,D,E,C,E,D,A,C,B,D].map(a=>new T.Vector3(...a)));const l=new T.LineSegments(q,new T.LineBasicMaterial({color:INK}));l.position.y=.25;g.add(l)}add(g,facet(new T.ConeGeometry(1.450,3.300,4).rotateY(PI/4).scale(1,1,.42)),m,-.75,1.900,0,{w:.045});for(let i=0;i<4;i++)add(g,new T.BoxGeometry(.75-i*.08,.05,.02),'#8b979c',-.8,1.150+i*.36,.42-i*.047,{r:[-.13,0,0],w:0});add(g,new T.BoxGeometry(2.400,.08,1.300),m,.3,.42,0,{w:0});g.seat=[1,.42]},
-cabras(g){const O='#ffc93c',V3=(...a)=>new T.Vector3(...a),u=g.u,X=-1.100,L=4.300,W=.82,SH=.9,tubo=(q,pts,r,c,w=.024,s=18)=>add(q,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V3(...a))),s,r,8),c,0,0,0,{w}),pernas=[];
+cabras(g){const ball=(a,b,c)=>{const q=max(a,b,c);return new T.SphereGeometry(1,q<.1?7:q<.2?9:14,q<.1?5:q<.2?7:10).scale(a,b,c)},O='#ffc93c',V3=(...a)=>new T.Vector3(...a),u=g.u,X=-1.100,L=4.300,W=.82,SH=.9,tubo=(q,pts,r,c,w=.024,s=18)=>add(q,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V3(...a))),s,r,7),c,0,0,0,{w}),pernas=[];
   // casco viking: tábuas, proa e popa enroladas, escudos
   const q=new T.Group();q.position.x=X;g.add(q);casco(q,L,W,.78,SH,d=>d<.13?O:d<.34?'#a8642f':d<.4?'#5a2f1d':d<.62?'#945526':d<.68?'#5a2f1d':'#7c4424');
   tubo(g,[[.7,.93,0],[1.020,1.180,0],[1.260,1.420,0],[1.330,1.680,0],[1.160,1.800,0],[1.040,1.670,0],[1.160,1.600,0]],.08,O);
@@ -4850,20 +4850,20 @@ const sl=()=>{$('snd').textContent='Som: '+(sound?'sim':'não');$('snd').setAttr
 const ml=()=>{$('mus').textContent='Música: '+(music?'sim':'não');$('mus').setAttribute('aria-pressed',music)};ml();
 $('mus').onclick=()=>{music=!music;ml();level();try{localStorage.setItem('caramelo-musica',music?1:0)}catch(e){}};
 $('snd').onclick=()=>{sound=!sound;sl();level();sessao();try{localStorage.setItem('caramelo-som',sound?1:0)}catch(e){}if(mode=='play')cv.focus()};
-let sw=null,downT=0;const tap=()=>{if(hold&&performance.now()-downT<190)jump();hold=false}; // curto = pulo, longo = mergulho
+let sw=null,downT=0;const tap=e=>{if(hold&&e.timeStamp-downT<230)jump();hold=false}; // curto = pulo, longo = mergulho
 const pts=new Map();let two=0;
-cv.onpointerdown=e=>{e.preventDefault();if(mode=='partida')return CENA.pula();pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size>1){two=1;hold=false;sw=null;return}if(mode=='play'){hold=true;downT=performance.now();sw={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
+cv.onpointerdown=e=>{e.preventDefault();if(mode=='partida')return CENA.pula();pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size>1){two=1;hold=false;sw=null;return}if(mode=='play'){hold=true;downT=e.timeStamp;sw={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
 // deslizar no ar faz a manobra e solta o mergulho
 cv.onpointermove=e=>{if(two){if(pts.has(e.pointerId)){const vao=()=>{const[a,b]=[...pts.values()];return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0},x=pts.get(e.pointerId)[0],a=vao();pts.set(e.pointerId,[e.clientX,e.clientY]);const b=vao();CENA.turn((e.clientX-x)*.005);if(a>20&&b>20){CENA.setDist(CENA.dist*a/b);cd()}}return}if(!sw)return;const x=e.clientX-sw.x,y=e.clientY-sw.y;if(Math.max(Math.abs(x),-y)<32)return;
   trick(-y>Math.abs(x)?'salto':x<0?'mortal':'pirueta');sw=null;hold=false};
-const solta=e=>{pts.delete(e.pointerId);const t=two;if(!pts.size)two=0;return t};cv.onpointerup=e=>{if(solta(e))return;tap();sw=null};cv.onpointercancel=e=>{solta(e);hold=false;sw=null};cv.oncontextmenu=e=>e.preventDefault();
+const solta=e=>{pts.delete(e.pointerId);const t=two;if(!pts.size)two=0;return t};cv.onpointerup=e=>{if(solta(e))return;tap(e);sw=null};cv.onpointercancel=e=>{solta(e);hold=false;sw=null};cv.oncontextmenu=e=>e.preventDefault();
 addEventListener('keydown',e=>{if(e.repeat&&e.code=='Space')e.preventDefault();if(e.code=='Escape'&&!$('shop').hidden)return shop(false);if(!$('conf').hidden){if(e.code=='Escape')conf(false);return}if(e.code=='KeyP'||e.code=='Escape'){if(!e.repeat)mode=='pause'?go():pause();return}
   if(mode=='partida'&&(e.code=='Space'||e.code=='Enter')){e.preventDefault();if(!e.repeat)CENA.pula();return}
   if(e.code=='KeyQ'||e.code=='KeyE')CENA.turn(e.code=='KeyQ'?.12:-.12);
   const k={ArrowLeft:'mortal',KeyA:'mortal',ArrowRight:'pirueta',KeyD:'pirueta',ArrowUp:'salto',KeyW:'salto'}[e.code];
   if(k&&mode=='play'){e.preventDefault();if(!e.repeat)trick(k);return}
-  if((e.code=='Space'||e.code=='ArrowDown')&&mode=='play'&&e.target.tagName!='BUTTON'){if(!hold)downT=performance.now();hold=true;e.preventDefault()}});
-addEventListener('keyup',e=>{if(e.code=='Space')tap();else if(e.code=='ArrowDown')hold=false});
+  if((e.code=='Space'||e.code=='ArrowDown')&&mode=='play'&&e.target.tagName!='BUTTON'){if(!hold)downT=e.timeStamp;hold=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.code=='Space')tap(e);else if(e.code=='ArrowDown')hold=false});
 addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 let SR=0;
 function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;G.setTransform(d,0,0,d,0,0);SR=parseFloat(getComputedStyle($('hud')).borderRightWidth)||0;CENA.fit()}
